@@ -1,0 +1,7 @@
+#ansible_user: ubuntu
+#ansible_become: true
+
+ansible_python_interpreter: /home/ubuntu/.pyenv/shims/python
+
+timezone: Asia/Seoul
+ntp_enabled: true

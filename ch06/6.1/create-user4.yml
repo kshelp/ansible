@@ -1,0 +1,11 @@
+---
+
+- hosts: all
+  vars_files:
+    - group_vars/users.yml
+
+  tasks:
+  - name: Create User {{ user }}
+    ansible.builtin.user:
+      name: "{{ user }}"
+      state: present

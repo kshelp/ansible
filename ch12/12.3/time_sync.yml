@@ -1,0 +1,24 @@
+---
+- hosts: all
+  become: true
+  tasks:
+    - name: Restart chrony service
+      ansible.builtin.systemd:
+        name: chrony
+        state: restarted
+
+    - name: Force time sync with chrony
+      ansible.builtin.command: chronyc makestep
+      register: chrony_result
+
+    - name: Show chrony makestep result
+      ansible.builtin.debug:
+        var: chrony_result.stdout
+
+    - name: Get timedatectl status
+      ansible.builtin.command: timedatectl
+      register: timedatectl_result
+
+    - name: Show timedatectl output
+      ansible.builtin.debug:
+        var: timedatectl_result.stdout

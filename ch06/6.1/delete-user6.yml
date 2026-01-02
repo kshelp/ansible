@@ -1,0 +1,16 @@
+---
+
+- hosts: all
+  tasks:
+  - name: Delete User {{ user }} and remove home directory
+    ansible.builtin.user:
+      name: "{{ user }}"
+      state: absent
+      remove: yes
+      force: yes
+    register: result
+
+  - name: Show home directory only
+    ansible.builtin.debug:
+      #var: result
+      var: result.name
